@@ -1,0 +1,20 @@
+# Core AI Frameworks (Synced Matrix)
+langchain-core==0.3.29
+langchain==0.3.13
+langgraph==0.2.62
+langchain-cerebras==0.5.0
+
+# Base Data Validation 
+pydantic==2.10.4
+
+# Web Interface & UI
+streamlit==1.41.1
+
+# Networking & Scrapers
+httpx==0.28.1
+requests==2.32.3
+beautifulsoup4==4.12.3
+
+# Utilities & Tools
+tavily-python==0.5.0
+python-dotenv==1.0.1

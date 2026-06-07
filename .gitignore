@@ -1,0 +1,13 @@
+# Environment files
+.env
+.env.*
+*.env
+
+# Claude / AI service environment secrets
+claude.env
+.claude
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
