@@ -1,12 +1,4 @@
-"""Market Analyst agent: gathers external signals about the company.
 
-Tools used:
-  - web_search        (Tavily news/press search)
-  - scrape_homepage   (httpx + BeautifulSoup homepage parsing)
-
-The agent calls both tools directly, then asks the LLM to summarize the
-combined raw output into a short market analysis paragraph.
-"""
 
 import os
 from langchain_cerebras import ChatCerebras
@@ -20,7 +12,13 @@ def market_analyst_node(state: dict) -> dict:
     company_name = state["company_name"]
 
     # --- Tool 1: search for recent news, launches, and press mentions ---
-    news_results = web_search(f"{company_name} news product launch announcement 2025 2026")
+    # We include funding/valuation/IPO terms here too -- not because this agent
+    # analyzes finances, but because the supervisor decides whether to route to
+    # the Financial Profiler based on signals it sees in THIS agent's output.
+    # If we never search for funding news, those signals can never show up here.
+    news_results = web_search(
+        f"{company_name} news product launch announcement funding valuation IPO stock 2025 2026"
+    )
 
     # --- Tool 2: scrape the company's homepage ---
     # We don't have a real URL in state, so we guess the most common pattern.
